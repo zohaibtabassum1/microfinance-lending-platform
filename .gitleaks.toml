@@ -1,0 +1,12 @@
+
+title = "Project Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-hardcoded-password"
+description = "Detect hardcoded password assignments"
+regex = '''(?i)(?:password|passwd|pwd)\s*[:=]\s*["']([^"']{8,})["']'''
+secretGroup = 1
+keywords = ["password", "passwd", "pwd"]
