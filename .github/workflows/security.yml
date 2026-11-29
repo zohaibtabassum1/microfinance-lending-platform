@@ -1,0 +1,44 @@
+
+name: Security Scan
+
+# Run security checks on every push and allow manual runs.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # Job 1: Static Application Security Testing
+  semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+
+    # Use the official Semgrep container.
+    container:
+      image: semgrep/semgrep
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v6
+
+      - name: Scan Python code for high-severity findings
+        run: semgrep scan --config p/python --severity ERROR --error .
+
+  # Job 2: Secret scanning
+  gitleaks:
+    name: Gitleaks Secret Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code and Git history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Scan for exposed secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
