@@ -113,9 +113,53 @@ This project uses a single demo account stored in application memory. Its passwo
 
 No user records or password hashes are stored permanently in a database or file. This is a simplified authentication implementation for educational demonstration purposes, not a production-ready user management system.
 
+
 ## Security Testing
 
-The project uses two security scanning tools.
+The project includes automated security scanning through GitHub Actions.
+
+### 1. GitHub Actions Security Pipeline
+
+The workflow is located at:
+
+`.github/workflows/security.yml`
+
+It runs automatically on every push and can also be triggered manually through GitHub Actions.
+
+The pipeline includes two security checks:
+
+**Semgrep - Static Application Security Testing (SAST)**
+
+- Scans Python source code for security issues.
+- Uses the `p/python` ruleset.
+- Fails the workflow when ERROR-severity findings are detected.
+
+**Gitleaks - Secret Scanning**
+
+- Checks Git history for exposed secrets and hardcoded credentials.
+- Uses the project's custom configuration in `.gitleaks.toml`.
+- Fails the workflow when secrets are detected.
+
+### 2. Dependency Vulnerability Scanning
+
+The project also uses pip-audit to check installed dependencies for known vulnerabilities.
+
+Run:
+
+```powershell
+pip-audit -r requirements.txt
+```
+
+### 3. Security Scan Results
+
+Refer to `ci_results.md` for documented examples of:
+
+- A successful security scan on the clean main branch.
+- A failed security scan after deliberately introducing fake credentials.
+- Gitleaks findings and custom detection rules.
+
+Refer to `baseline_scan.md` for the earlier security scan results and manual security verification.
+
 
 **Semgrep - Static Application Security Testing**
 
