@@ -15,7 +15,7 @@ The pipeline uses:
 **Workflow:** Security Scan  
 **Branch:** `main`  
 **Run:** Successful workflow execution
-**Commit:** `b1faaad`  
+**Commit:** `87c50de`
 **Result:** Passed
 
 Both security scanning jobs completed successfully:
@@ -23,6 +23,46 @@ Both security scanning jobs completed successfully:
 - Gitleaks Secret Scan – Passed
 
 This confirmed that the final main branch passed the configured security checks.
+
+#### Semgrep SAST — Successful Output
+
+```text
+Run: semgrep scan --config p/python --severity ERROR --error .
+
+Scanning 15 files tracked by git with 55 Code rules.
+Scanning 2 files with 55 python rules.
+
+Scan completed successfully.
+
+Findings: 0 (0 blocking)
+Rules run: 55
+Targets scanned: 2
+Parsed lines: ~100.0%
+
+Ran 55 rules on 2 files: 0 findings.
+```
+
+#### Gitleaks Secret Scan — Successful Output
+
+```text
+Run: gitleaks/gitleaks-action@v3
+
+Gitleaks version: 8.24.3
+Event type: push
+
+Using Gitleaks configuration: .gitleaks.toml
+
+1 commits scanned.
+Scanned ~46 bytes (46 bytes) in 114ms.
+
+No leaks found.
+
+Artifact gitleaks-results.sarif.zip successfully finalized.
+No leaks detected.
+```
+
+**Overall Result:** Both Semgrep SAST and Gitleaks Secret Scan passed successfully.
+
 
 ## 3. Failed Scan – Deliberately Introduced Test Secrets
 
