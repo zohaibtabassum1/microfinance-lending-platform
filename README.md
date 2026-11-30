@@ -161,20 +161,6 @@ Refer to `ci_results.md` for documented examples of:
 Refer to `baseline_scan.md` for the earlier security scan results and manual security verification.
 
 
-**Semgrep - Static Application Security Testing**
-
-```powershell
-semgrep scan --config auto .
-```
-
-**pip-audit - Dependency Vulnerability Scanning**
-
-```powershell
-pip-audit -r requirements.txt
-```
-
-Refer to `baseline_scan.md` for the recorded security scan results and manual security verification.
-
 ## Security Notes
 
 - Passwords are hashed using Werkzeug.

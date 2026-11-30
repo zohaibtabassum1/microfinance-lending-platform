@@ -14,7 +14,7 @@ The pipeline uses:
 
 **Workflow:** Security Scan  
 **Branch:** `main`  
-**Run:** #8 – Configure Gitleaks custom detection rules  
+**Run:** Successful workflow execution
 **Commit:** `b1faaad`  
 **Result:** Passed
 
@@ -28,7 +28,7 @@ This confirmed that the final main branch passed the configured security checks.
 
 **Workflow:** Security Scan  
 **Branch:** `task2-secret-test`  
-**Run:** #7 – Manual workflow execution  
+**Run:** Failed workflow execution
 **Result:** Failed as expected
 
 For testing purposes, deliberately fake credentials were introduced in `secret_test.py`.
@@ -44,11 +44,34 @@ Gitleaks detected three findings:
 The scan examined 15 commits and reported:
 
 ```text
+
+event type: workflow_dispatch
+gitleaks version: 8.24.3
+DBG using gitleaks config from GITLEAKS_CONFIG env var: .gitleaks.toml
+DBG executing: /usr/bin/git -C . log -p -U0 --full-history --all
+
+Finding: DATABASE_PASSWORD = "REDACTED"
+RuleID: generic-hardcoded-password
+File: secret_test.py
+Line: 1
+
+Finding: GITHUB_TOKEN = "REDACTED"
+RuleID: generic-api-key
+File: secret_test.py
+Line: 1
+
+Finding: GITHUB_TOKEN = "REDACTED1234"
+RuleID: github-pat
+File: secret_test.py
+Line: 1
+
+15 commits scanned.
 leaks found: 3
-Warning: Leaks detected
+Warning: 🛑 Leaks detected, see job summary for details.
+
 ```
 
-The Gitleaks job failed, demonstrating that the pipeline blocks detected secrets rather than simply reporting them.
+The Gitleaks job failed in GitHub Actions after detecting the three findings. This confirms that the configured secret-scanning check reports failure when exposed secrets are detected.
 
 ## 4. Custom Detection Rule
 
