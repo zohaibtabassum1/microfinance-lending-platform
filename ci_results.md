@@ -50,7 +50,7 @@ gitleaks version: 8.24.3
 DBG using gitleaks config from GITLEAKS_CONFIG env var: .gitleaks.toml
 DBG executing: /usr/bin/git -C . log -p -U0 --full-history --all
 
-Finding: DATABASE_PASSWORD = "REDACTED"
+Finding: [redacted database password finding]
 RuleID: generic-hardcoded-password
 File: secret_test.py
 Line: 1
