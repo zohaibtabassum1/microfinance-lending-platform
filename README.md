@@ -160,6 +160,22 @@ Refer to `ci_results.md` for documented examples of:
 
 Refer to `baseline_scan.md` for the earlier security scan results and manual security verification.
 
+### 4. Threat Modelling (STRIDE)
+
+The project includes a threat model documented in `threat_model.md`.
+
+The threat model uses the STRIDE security framework to identify potential threats across four platform components:
+
+- **Authentication:** Protecting user identities and preventing unauthorised account access.
+- **Borrower Profile:** Protecting borrowers' personal and financial information.
+- **Loan Application:** Preventing unauthorised access, changes, and loan approvals.
+- **Payment Processing:** Protecting payment records, transaction amounts, and payment status.
+
+For each component, the document identifies potential threats, explains their impact, and recommends appropriate security mitigations.
+
+It also prioritises the five most significant risks based on their potential impact on borrowers and the lending organisation.
+
+**Scope note:** The threat model considers the platform's planned functionality as well as its current implementation. Individual borrower accounts and payment processing are planned features and are not currently implemented.
 
 ## Security Notes
 
