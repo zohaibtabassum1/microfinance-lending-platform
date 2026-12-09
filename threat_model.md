@@ -362,9 +362,9 @@ The current application does not have payment processing functionality. This com
 
 **STRIDE Category:** Elevation of Privilege
 
-**Attacker:** An authenticated borrower who attempts to perform actions reserved for authorised loan officers.
+**Attacker:** An authenticated borrower who exploits a weakness in the platform's permission controls to gain privileges normally reserved for authorised loan officers.
 
-**Threat:** The borrower modifies a request to change their loan application status from Pending to Approved. The platform accepts the change without verifying whether the borrower has permission to approve loans.
+**Threat:** The attacker exploits a security weakness to gain loan approval permissions. They can then approve their own loan application or other applications without proper authority.
 
 **Impact:** Borrowers may approve their own loan applications or bypass the company's review process, potentially causing unauthorised lending and financial losses.
 
@@ -500,9 +500,9 @@ The current application does not have payment processing functionality. This com
 
 **STRIDE Category:** Elevation of Privilege
 
-**Attacker:** A borrower or another unauthorised user who attempts to perform actions reserved for authorised payment staff or administrators.
+**Attacker:** A borrower or another unauthorised user who exploits a weakness in the platform's permission controls to gain privileges normally reserved for authorised payment staff or administrators.
 
-**Threat:** The attacker changes a payment status from Pending to Completed or Verified without having permission to confirm payments.
+**Threat:** The attacker gains payment verification privileges without authorisation and uses them to change a payment status from Pending to Completed or Verified.
 
 **Impact:** Unpaid repayments may appear as successfully completed, causing incorrect loan balances and financial losses.
 
@@ -615,6 +615,9 @@ The following five risks have been prioritised because they could cause serious 
 - Block known compromised passwords.
 - Notify borrowers about suspicious account access.
 
+**Attacker's potential gain:**
+Access to compromised borrower accounts and the ability to misuse their information or account privileges.
+
 ### Priority 2: Unauthorised Loan Approval
 
 **Component:** Loan Application
@@ -629,6 +632,9 @@ The following five risks have been prioritised because they could cause serious 
 - Maintain audit logs of loan decisions.
 - Require additional approval for high-value loans where appropriate.
 
+**Attacker's potential gain:**
+Unauthorised approval of loans and potential access to funds.
+
 ### Priority 3: Fake Payment Confirmation
 
 **Component:** Payment Processing
@@ -642,6 +648,9 @@ The following five risks have been prioritised because they could cause serious 
 - Accept payment updates only from trusted sources.
 - Match each confirmation with the correct transaction.
 - Monitor suspicious payment activity.
+
+**Attacker's potential gain:**
+Avoiding repayment by making an unpaid instalment appear settled.
 
 ### Priority 4: Unauthorised Access to the Borrower Database
 
@@ -658,6 +667,9 @@ The following five risks have been prioritised because they could cause serious 
 - Store database credentials securely.
 - Monitor database access and maintain secure backups.
 
+**Attacker's potential gain:**
+Valuable personal and financial information that could be exploited or sold.
+
 ### Priority 5: Unauthorised Modification of Payment Amounts
 
 **Component:** Payment Processing
@@ -673,4 +685,8 @@ The following five risks have been prioritised because they could cause serious 
 - Prevent unauthorised changes to payment information.
 - Maintain audit logs of payment activities.
 
-The priorities are based on the potential benefit to an attacker, the impact on borrowers and the lending company, and the sensitivity of the affected information. These are qualitative assessments rather than results from measured attack likelihood.
+**Attacker's potential gain:**
+Reducing the amount recorded or paid against a genuine repayment.
+
+
+*The priorities are based on the potential benefit to an attacker, the impact on borrowers and the lending company, and the sensitivity of the affected information. These are qualitative assessments rather than results from measured attack likelihood.*
