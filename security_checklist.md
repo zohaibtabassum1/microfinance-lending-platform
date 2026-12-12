@@ -19,7 +19,7 @@ It covers authentication, access control, payment security, input handling, and 
 
 ## 3. Authentication Security
 
-**OWASP Category: A07 — Authentication Failures**
+**OWASP Categories: A07 — Authentication Failures; A09 — Security Logging & Alerting Failures**
 
 These checks help prevent attackers from accessing borrower accounts using stolen or guessed passwords.
 
@@ -29,13 +29,13 @@ These checks help prevent attackers from accessing borrower accounts using stole
 
   Why it matters: This makes automated password guessing and credential stuffing harder.
 
-- [ ] **2. Does the application require multi-factor authentication (MFA) where appropriate for sensitive accounts and actions?**
+- [ ] **2. If the application supports privileged accounts, does it require multi-factor authentication (MFA) before granting access to those accounts?**
 
-  Why it matters: An additional verification step makes it harder for attackers to access accounts using stolen passwords alone.
+  Why it matters: An additional verification step makes it harder for attackers to access sensitive accounts using stolen passwords alone.
 
-- [ ] **3. Does the application record failed and suspicious login attempts without recording passwords or authentication tokens?**
+- [ ] **3. Does the application log failed login attempts and generate alerts for suspicious login activity without recording passwords or authentication tokens?**
 
-  Why it matters: This helps identify possible account attacks while preventing sensitive login information from being exposed in logs.
+  Why it matters: This helps the team detect possible account attacks while preventing sensitive login information from being exposed in logs.
 
 - [ ] **4. Are passwords stored using a secure password-hashing method rather than plain text?**
 
@@ -93,17 +93,17 @@ These checks help prevent fake payment confirmations and unauthorised changes to
 
   Why it matters: This prevents a payment from being incorrectly applied to another borrower's loan.
 
-- [ ] **14. Does the application verify the authenticity of payment notifications received from the payment provider before processing them?**
+- [ ] **14. Does the application verify the payment provider's notification signature or authenticate the notification through the provider's API before processing it?**
 
   Why it matters: This helps prevent attackers from sending fake payment notifications to the application.
 
-- [ ] **15. Does the application prevent the same payment notification or transaction from being processed more than once?**
+- [ ] **15. Does the payment processing logic use a unique transaction ID or an idempotency check to prevent the same transaction from being processed more than once?**
 
   Why it matters: This prevents duplicate payment records or accidentally applying the same payment multiple times.
 
 ## 6. Input Handling Security
 
-**OWASP Categories: A05 — Injection; A10 — Mishandling of Exceptional Conditions**
+**OWASP Categories: A05 — Injection; A10 — Mishandling of Exceptional Conditions (particularly Question 20)**
 
 These checks help prevent attackers from exploiting information entered by users or learning sensitive details from application errors.
 
@@ -121,7 +121,7 @@ These checks help prevent attackers from exploiting information entered by users
 
   Why it matters: This helps prevent Cross-Site Scripting (XSS), where attackers try to inject harmful scripts into pages viewed by other users.
 
-- [ ] **19. If file uploads are supported, does the application restrict allowed file types and file sizes and validate the actual file content?**
+- [ ] **19. If a code change introduces or modifies file uploads, does it restrict allowed file types and file sizes and validate the actual file content?**
 
   Why it matters: This helps prevent users from uploading dangerous or unexpected files by disguising them with misleading filenames.
 
@@ -153,6 +153,6 @@ These checks help prevent sensitive credentials and private application keys fro
 
   Why it matters: Exposing credentials in logs or responses could allow unauthorised people to access protected services.
 
-- [ ] **25. Are production secrets strong, unique, and replaced if they are accidentally exposed?**
+- [ ] **25. Does the production configuration reject missing, default, or known weak secret values instead of silently using them?**
 
-  Why it matters: Strong, unique secrets reduce the risk of unauthorised access, while replacing exposed secrets prevents continued misuse.
+  Why it matters: This prevents the application from running with predictable secrets that attackers could exploit.
