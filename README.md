@@ -177,6 +177,24 @@ It also prioritises the five most significant risks based on their potential imp
 
 **Scope note:** The threat model considers the platform's planned functionality as well as its current implementation. Individual borrower accounts and payment processing are planned features and are not currently implemented.
 
+### 5. Security Review Checklist
+
+The project includes a developer security review checklist documented in `security_checklist.md`.
+
+The checklist contains 25 yes/no questions based on the five highest-priority risks identified in `threat_model.md` and the OWASP Top 10:2025.
+
+It covers the following areas:
+
+- **Authentication Security:** Protecting accounts against password attacks and unauthorised access.
+- **Access Control Security:** Preventing users from accessing borrower records or performing actions without permission.
+- **Payment Security and Data Integrity:** Preventing fake payment confirmations and unauthorised payment changes.
+- **Input Handling Security:** Preventing injection attacks and unsafe user input.
+- **Secrets Management:** Protecting passwords, API keys, and application credentials.
+
+Developers should use this checklist when reviewing Pull Requests (PRs). Each check should be evaluated against the changed code and relevant configuration. Any missing protection should be investigated and addressed before approval.
+
+**Scope note:** Some checklist items cover planned functionality, including individual borrower accounts and payment processing. These checks should be applied when those features are introduced or modified.
+
 ## Security Notes
 
 - Passwords are hashed using Werkzeug.
